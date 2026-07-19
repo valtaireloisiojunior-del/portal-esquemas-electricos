@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Esquemas Elétricos Automotivos</title>
+  <meta name="description" content="Biblioteca colaborativa de esquemas elétricos automotivos em PDF. Baixe e contribua.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="logo-text">
+          Esquemas
+          <span>Elétricos Auto</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Buscar marca, modelo, ano, sistema..." autocomplete="off">
+      </div>
+
+      <button class="btn-contrib" id="openContribBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Contribuir
+      </button>
+    </div>
+
+    <div class="header-filters">
+      <div class="header-filters-inner">
+        <span class="filter-label">Marca:</span>
+        <select id="marcaFilter"><option value="">Todas</option></select>
+        <span class="filter-label">Sistema:</span>
+        <select id="sistemaFilter"><option value="">Todos</option></select>
+        <span class="filter-label">Ano:</span>
+        <select id="anoFilter"><option value="">Todos</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stats-bar">
+      <span id="resultsCount">0</span> esquemas disponíveis
+      <button class="link-btn" id="openContribBtn2">+ Adicionar esquema</button>
+    </div>
+
+    <div class="results-grid" id="resultsGrid"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>Nenhum esquema encontrado.</p>
+      <button class="btn-contrib" id="openContribBtn3">Seja o primeiro a contribuir</button>
+    </div>
+  </main>
+
+  <!-- Modal Contribuição -->
+  <div class="modal-overlay" id="contribModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="closeContribBtn">&times;</button>
+      <h2>Contribuir com um Esquema</h2>
+      <p class="modal-sub">Envie um esquema elétrico em PDF. A publicação é automática após o envio via GitHub.</p>
+
+      <ol class="steps">
+        <li><strong>Faça upload do PDF</strong> no <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> (arraste o arquivo em qualquer issue ou use <a id="uploadHint" href="#" target="_blank" rel="noopener">este atalho</a>). Copie o link do arquivo gerado.</li>
+        <li>Preencha o formulário abaixo com os dados e o link do PDF.</li>
+        <li>Clique em "Enviar" — um issue será criado automaticamente no repositório.</li>
+        <li>Aguarde o processamento (poucos minutos) e o esquema aparece no portal.</li>
+      </ol>
+
+      <form id="contribForm">
+        <label>Marca *
+          <input type="text" id="cMarca" required placeholder="Ex: Fiat">
+        </label>
+        <label>Modelo *
+          <input type="text" id="cModelo" required placeholder="Ex: Palio">
+        </label>
+        <label>Ano *
+          <input type="text" id="cAno" required placeholder="Ex: 2012">
+        </label>
+        <label>Sistema *
+          <input type="text" id="cSistema" required placeholder="Ex: Injecao, Ar condicionado, Luzes">
+        </label>
+        <label>Link do PDF (GitHub) *
+          <input type="url" id="cPdf" required placeholder="https://github.com/user/repo/files/.../arquivo.pdf">
+        </label>
+        <label>Seu nome / identificação
+          <input type="text" id="cAutor" placeholder="Opcional">
+        </label>
+        <label>Observações
+          <textarea id="cObs" rows="3" placeholder="Opcional"></textarea>
+        </label>
+        <button type="submit" class="btn-submit">Enviar contribuição</button>
+      </form>
+      <div id="contribResult" class="contrib-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Portal de Esquemas Elétricos Automotivos</strong> — projeto colaborativo.</p>
+    <p style="margin-top:0.3rem">Conteúdo enviado pela comunidade. Verifique sempre a compatibilidade antes de usar.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

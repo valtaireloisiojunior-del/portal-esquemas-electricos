@@ -1,0 +1,51 @@
+name: Contribuição de Esquema Elétrico
+description: Envie um esquema elétrico automotivo em PDF para o portal
+title: "[NOVO ESQUEMA] "
+labels: ["contribuicao"]
+body:
+  - type: input
+    id: marca
+    attributes:
+      label: Marca
+      placeholder: "Ex: Fiat"
+    validations:
+      required: true
+  - type: input
+    id: modelo
+    attributes:
+      label: Modelo
+      placeholder: "Ex: Palio"
+    validations:
+      required: true
+  - type: input
+    id: ano
+    attributes:
+      label: Ano
+      placeholder: "Ex: 2012"
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      placeholder: "Ex: Injeção Eletrônica, Ar Condicionado, ABS"
+    validations:
+      required: true
+  - type: input
+    id: pdf
+    attributes:
+      label: Link do PDF (GitHub)
+      description: Faça upload do arquivo em um comentário e cole o link gerado aqui.
+      placeholder: "https://github.com/.../files/.../arquivo.pdf"
+    validations:
+      required: true
+  - type: input
+    id: autor
+    attributes:
+      label: Seu nome / identificação
+      placeholder: "Opcional"
+  - type: textarea
+    id: obs
+    attributes:
+      label: Observações
+      placeholder: "Opcional"

@@ -1,0 +1,16 @@
+{
+  "ultima_atualizacao": "2026-07-19",
+  "esquemas": [
+    {
+      "id": 1,
+      "marca": "Ford",
+      "modelo": "Fiesta",
+      "ano": "2014",
+      "sistema": "Luzes",
+      "pdf": "https://github.com/valtaireloisiojunior-del/portal-esquemas-electricos/raw/main/esquemas/ford-fiesta-2014-luzes.pdf",
+      "autor": "Comunidade",
+      "data": "2026-07-19",
+      "obs": ""
+    }
+  ]
+}
